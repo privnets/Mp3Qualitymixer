@@ -313,7 +313,6 @@ function handleAPIRequest(req, res) {
   }
 
   // Get user limits
-  const isAdmin = user.role === 'admin';
   const limits = isAdmin ? { maxDuration: 0, maxRate: 0, maxConcurrent: 0, cooldown: 0 } : {
     maxDuration: normalizeLimit(user.maxDuration, 0),
     maxRate: normalizeLimit(user.maxRate, 0),
